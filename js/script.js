@@ -1,9 +1,9 @@
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const PT={};$$('[data-i]').forEach(e=>PT[e.dataset.i]=e.textContent);
+const PT=new Map($$('[data-i]').map(e=>[e,e.textContent]));
 let lang=store.get('lang')==='en'?'en':'pt';
-const apply=()=>{const d=lang==='en'?EN:PT;$$('[data-i]').forEach(e=>e.textContent=d[e.dataset.i]);root.lang=lang==='en'?'en':'pt-BR';$('#lang').textContent=lang==='en'?'PT':'EN'};
+const apply=()=>{$$('[data-i]').forEach(e=>e.textContent=(lang==='en'&&EN[e.dataset.i])||PT.get(e));root.lang=lang==='en'?'en':'pt-BR';$('#lang').textContent=lang==='en'?'PT':'EN'};
 apply();
 $('#lang').onclick=()=>{lang=lang==='en'?'pt':'en';store.set('lang',lang);apply()};
 const saved=store.get('theme');if(saved)root.dataset.theme=saved;
