@@ -1,0 +1,7 @@
+Coloque aqui as logos com estes nomes:
+ts.png
+nutroplus.png
+udf.png
+google.png
+fgv.png
+cebrac.png
